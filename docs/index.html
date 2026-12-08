@@ -3,325 +3,155 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feliz Aniversário Maria Eduarda!</title>
+    <title>Feliz Aniversário, Maria Eduarda! 🎂</title>
+    <meta name="description" content="Uma festa de aniversário em uma página: bolo com 18 velas pra soprar, vales de presente, mural de recados e uma carta — com amor, Allyson ❤️">
     <style>
-        /* Estilos gerais */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Comic Sans MS', cursive, sans-serif;
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --rosa: #ff6b9c;
+            --rosa-claro: #ff8ead;
+            --rosa-bebe: #ffd1dc;
+            --dourado: #f5b301;
+            --texto: #4a2b3a;
         }
-        
         body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', cursive, sans-serif;
             background: linear-gradient(135deg, #fff0f0, #f8e8f8, #f0f0ff);
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            color: var(--texto);
             overflow-x: hidden;
         }
-        
-        /* Página inicial com o presente */
-        .home-page {
-            text-align: center;
-            padding: 20px;
-            animation: fadeIn 2s;
-            position: relative;
-            z-index: 10;
-        }
-        
-        .title {
-            font-size: 3rem;
-            color: #ff6b9c;
-            margin-bottom: 40px;
-            text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(0,0,0,0.1);
-        }
-        
-        .gift-container {
-            cursor: pointer;
-            transition: transform 0.5s;
-        }
-        
-        .gift-container:hover {
-            transform: scale(1.1) rotate(5deg);
-        }
-        
-        .gift {
-            width: 300px;
-            height: 300px;
-            border-radius: 20px;
-            box-shadow: 0 10px 30px rgba(255, 107, 156, 0.5);
-            background: #ffd1dc;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 6rem;
-            color: #ff6b9c;
-        }
-        
-        .instruction {
-            margin-top: 30px;
-            font-size: 1.5rem;
-            color: #ff6b9c;
-            font-weight: bold;
-            animation: pulse 2s infinite;
-        }
-        
-        /* Landing page de aniversário */
-        .birthday-page {
-            display: none;
-            width: 100%;
-            max-width: 1200px;
-            padding: 30px;
-            position: relative;
-        }
-        
-        .header {
-            text-align: center;
-            margin-bottom: 40px;
-            position: relative;
-        }
-        
+        .ui-font { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; }
+
+        /* ---------- Home / presente ---------- */
+        .home-page { text-align: center; padding: 40px 20px; animation: fadeIn 1.2s; position: relative; z-index: 10; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+        .title { font-size: clamp(2rem, 6vw, 3rem); color: var(--rosa); text-shadow: 3px 3px 0 #fff, 5px 5px 0 rgba(0,0,0,0.08); font-family: 'Pacifico', cursive; font-weight: 400; }
+        .subtitle { font-size: 1.15rem; color: #8a5a72; margin-bottom: 10px; }
+        .gift-container { cursor: pointer; transition: transform 0.4s; animation: balanco 2.4s ease-in-out infinite; }
+        .gift-container:hover { transform: scale(1.08) rotate(4deg); }
+        @keyframes balanco { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+        .gift { width: min(300px, 70vw); height: min(300px, 70vw); border-radius: 24px; box-shadow: 0 14px 34px rgba(255,107,156,0.45); background: linear-gradient(145deg, #ffd1dc, #ffb6c9); display: flex; align-items: center; justify-content: center; font-size: 6rem; position: relative; }
+        .gift::before { content: "🎀"; position: absolute; top: -28px; font-size: 3.4rem; }
+        .instruction { margin-top: 18px; font-size: 1.3rem; color: var(--rosa); font-weight: bold; animation: pulse 2s infinite; }
+        .countdown-chip { font-family: system-ui, sans-serif; background: rgba(255,255,255,0.85); border: 2px dashed var(--rosa-claro); border-radius: 999px; padding: 10px 20px; font-size: 0.95rem; font-weight: 600; color: #8a5a72; box-shadow: 0 4px 14px rgba(0,0,0,0.06); }
+        .countdown-chip button { background: none; border: none; cursor: pointer; font-size: 0.95rem; margin-left: 6px; }
+        .music-btn { font-family: system-ui, sans-serif; margin-top: 14px; background: #fff; border: 2px solid var(--rosa-claro); color: var(--rosa); border-radius: 999px; padding: 9px 18px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.06); transition: transform 0.2s; }
+        .music-btn:hover { transform: scale(1.05); }
+
+        /* ---------- Página de aniversário ---------- */
+        .birthday-page { display: none; width: 100%; max-width: 900px; margin: 0 auto; padding: 24px 20px 60px; position: relative; z-index: 2; }
+        .header { text-align: center; margin: 10px 0 8px; }
         .main-title {
-            font-size: 4.5rem;
-            color: #ff6b9c;
-            background: linear-gradient(45deg, #ff6b9c, #ff8ead, #ffa5c0, #ffb6c1);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            text-shadow: 4px 4px 0 #fff, 8px 8px 0 rgba(0,0,0,0.1);
-            margin: 30px 0;
-            font-family: 'Pacifico', cursive;
-            letter-spacing: 3px;
-            position: relative;
-            z-index: 2;
+            font-size: clamp(2.4rem, 7vw, 4.2rem); line-height: 1.15;
+            background: linear-gradient(45deg, #ff6b9c, #ff8ead, #ffa5c0, #e75480);
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(3px 3px 0 #fff) drop-shadow(5px 5px 0 rgba(0,0,0,0.08));
+            font-family: 'Pacifico', cursive; font-weight: 400; letter-spacing: 2px;
         }
-        
-        .flowers-container {
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 30px;
-            margin: 30px 0;
-        }
-        
-        .flower {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 8px solid white;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            background-size: contain;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-color: #fff9fb;
-            transition: transform 0.3s;
-        }
-        
-        .flower:hover {
-            transform: scale(1.1) rotate(10deg);
-        }
-        
-        .flower:nth-child(1) {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF6B9C" d="M50,15 C60,5 80,5 90,15 C100,25 100,45 90,55 C80,65 60,65 50,55 C40,65 20,65 10,55 C0,45 0,25 10,15 C20,5 40,5 50,15 Z"/></svg>');
-        }
-        
-        .flower:nth-child(2) {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle fill="%23FF8EAD" cx="50" cy="50" r="40"/></svg>');
-        }
-        
-        .flower:nth-child(3) {
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF6B9C" d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z"/></svg>');
-        }
-        
-        .message-container {
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 20px;
-            padding: 40px;
-            margin: 40px 0;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            position: relative;
-            overflow: hidden;
-            border: 5px solid #ffd1dc;
-        }
-        
-        .message-container::before {
-            content: "";
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            background: linear-gradient(45deg, #ff6b9c, #ff8ead, #ffa5c0, #ffb6c1);
-            z-index: -1;
-            border-radius: 25px;
-        }
-        
-        .message {
-            font-size: 1.4rem;
-            line-height: 1.8;
-            color: #333;
-            text-align: justify;
-            position: relative;
-            z-index: 2;
-        }
-        
-        .message::first-letter {
-            font-size: 3rem;
-            color: #ff6b9c;
-            float: left;
-            margin-right: 10px;
-            line-height: 1;
-            font-family: 'Pacifico', cursive;
-        }
-        
-        .decoration {
-            position: absolute;
-            width: 100px;
-            height: 100px;
-            z-index: 1;
-            opacity: 0.2;
-        }
-        
-        .decoration:nth-child(1) {
-            top: 10%;
-            left: 5%;
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,15 C60,5 80,5 90,15 C100,25 100,45 90,55 C80,65 60,65 50,55 C40,65 20,65 10,55 C0,45 0,25 10,15 C20,5 40,5 50,15 Z" fill="%23FF6B9C"/></svg>');
-        }
-        
-        .decoration:nth-child(2) {
-            top: 20%;
-            right: 10%;
-            transform: rotate(30deg);
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="%23FF8EAD"/></svg>');
-        }
-        
-        .decoration:nth-child(3) {
-            bottom: 15%;
-            left: 15%;
-            transform: rotate(45deg);
-            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z" fill="%23FF6B9C"/></svg>');
-        }
-        
-        .footer {
-            text-align: center;
-            margin-top: 40px;
-            color: #ff6b9c;
-            font-size: 1.2rem;
-            font-weight: bold;
-        }
-        
-        /* Animações */
-        @keyframes fadeIn {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-        
-        /* Efeitos especiais */
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            background-color: #f00;
-            opacity: 0;
-            z-index: 1000;
-        }
-        
-        .balloon {
-            position: absolute;
-            width: 60px;
-            height: 80px;
-            border-radius: 50%;
-            z-index: 1;
-            animation: float 8s infinite ease-in-out;
-        }
-        
-        .balloon:nth-child(1) {
-            background: radial-gradient(circle at 30% 30%, #ff6b9c, #ff8ead);
-            left: 5%;
-            top: 10%;
-            animation-delay: 0s;
-        }
-        
-        .balloon:nth-child(2) {
-            background: radial-gradient(circle at 30% 30%, #87ceeb, #b0e0e6);
-            right: 10%;
-            top: 20%;
-            animation-delay: 1s;
-        }
-        
-        .balloon:nth-child(3) {
-            background: radial-gradient(circle at 30% 30%, #98fb98, #90ee90);
-            left: 15%;
-            bottom: 15%;
-            animation-delay: 2s;
-        }
-        
-        .balloon:nth-child(4) {
-            background: radial-gradient(circle at 30% 30%, #ffd700, #ffec8b);
-            right: 5%;
-            bottom: 10%;
-            animation-delay: 3s;
-        }
-        
-        /* Chuva de pétalas */
-        .petals {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 5;
-            overflow: hidden;
-        }
-        
-        .petal {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
-            opacity: 0.8;
-            top: -50px;
-            animation: fall linear infinite;
-        }
-        
-        @keyframes fall {
-            to {
-                transform: translateY(100vh) rotate(360deg);
-            }
-        }
-        
-        /* Responsividade */
+        .tagline { text-align: center; color: #8a5a72; font-size: 1.15rem; margin-top: 6px; }
+        .countdown-banner { font-family: system-ui, sans-serif; text-align: center; background: linear-gradient(90deg, #ff6b9c, #ff8ead); color: #fff; border-radius: 16px; padding: 14px 18px; margin: 26px 0 8px; box-shadow: 0 8px 22px rgba(255,107,156,0.35); }
+        .countdown-banner .numeros { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; margin-top: 4px; }
+        .countdown-banner .numeros span { display: inline-block; min-width: 64px; }
+        .countdown-banner .rotulos { font-size: 0.75rem; opacity: 0.9; }
+        .countdown-banner .rotulos span { display: inline-block; min-width: 64px; }
+        .countdown-banner button { background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.6); color: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; font-size: 0.8rem; margin-top: 8px; }
+
+        section { margin: 44px 0; }
+        section h2 { font-family: 'Pacifico', cursive; font-weight: 400; font-size: clamp(1.6rem, 4.5vw, 2.1rem); color: var(--rosa); text-align: center; margin-bottom: 6px; }
+        section .sec-sub { text-align: center; color: #8a5a72; margin-bottom: 20px; }
+
+        /* ---------- Bolo ---------- */
+        .cake-wrap { display: flex; flex-direction: column; align-items: center; }
+        .cake-status { font-family: system-ui, sans-serif; font-weight: 700; color: #8a5a72; margin-bottom: 12px; }
+        .cake { position: relative; width: 300px; margin-top: 46px; }
+        .candles { position: absolute; left: 0; right: 0; top: -44px; display: flex; justify-content: center; gap: 3px; }
+        .candle { width: 8px; height: 34px; background: repeating-linear-gradient(45deg, #fff 0 4px, var(--rosa) 4px 8px); border-radius: 3px; position: relative; cursor: pointer; }
+        .candle .flame { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); width: 10px; height: 16px; background: radial-gradient(circle at 50% 80%, #fff7ae, #ffb300 60%, #ff6d00); border-radius: 50% 50% 50% 50% / 62% 62% 38% 38%; animation: chama 0.5s ease-in-out infinite alternate; transform-origin: 50% 100%; }
+        @keyframes chama { from { transform: translateX(-50%) scale(1) rotate(-3deg); } to { transform: translateX(-50%) scale(1.12) rotate(3deg); } }
+        .candle.apagada { cursor: default; }
+        .candle.apagada .flame { display: none; }
+        .candle.apagada::after { content: "💨"; position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 12px; animation: fumaca 1.2s ease-out forwards; }
+        @keyframes fumaca { from { opacity: 1; transform: translateX(-50%) translateY(0); } to { opacity: 0; transform: translateX(-50%) translateY(-14px); } }
+        .tier { margin: 0 auto; border-radius: 10px; position: relative; box-shadow: inset 0 -8px 0 rgba(0,0,0,0.06); }
+        .tier::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 14px; background: #fff; border-radius: 10px 10px 0 0; opacity: 0.85; }
+        .tier3 { width: 300px; height: 64px; background: linear-gradient(#ff8ead, #ff6b9c); }
+        .tier2 { width: 230px; height: 58px; background: linear-gradient(#ffd1dc, #ffb6c9); }
+        .tier1 { width: 160px; height: 52px; background: linear-gradient(#fff, #ffe4ec); }
+        .plate { width: 340px; height: 16px; background: #fff; border-radius: 50%; box-shadow: 0 6px 16px rgba(0,0,0,0.12); margin: 0 auto; }
+        .cake-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+        .btn { font-family: system-ui, sans-serif; border: none; border-radius: 999px; padding: 11px 22px; font-weight: 700; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.1); transition: transform 0.2s; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-rosa { background: var(--rosa); color: #fff; }
+        .btn-branco { background: #fff; color: var(--rosa); border: 2px solid var(--rosa-claro); }
+        .pedido { display: none; text-align: center; margin-top: 18px; font-size: 1.25rem; color: var(--rosa); animation: fadeIn 0.8s; }
+
+        /* ---------- Flores ---------- */
+        .flowers-container { display: flex; justify-content: center; flex-wrap: wrap; gap: 22px; margin: 10px 0; }
+        .flower-card { text-align: center; cursor: pointer; width: 180px; }
+        .flower { width: 150px; height: 150px; margin: 0 auto; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 5px 15px rgba(0,0,0,0.1); background-color: #fff9fb; background-size: 62%; background-position: center; background-repeat: no-repeat; transition: transform 0.3s; }
+        .flower-card:hover .flower { transform: scale(1.08) rotate(6deg); }
+        .flower-card.bloom .flower { animation: bloom 0.6s ease; border-color: var(--dourado); }
+        @keyframes bloom { 0% { transform: scale(1); } 40% { transform: scale(1.18) rotate(-6deg); } 100% { transform: scale(1.05); } }
+        .flower-msg { min-height: 48px; margin-top: 10px; font-size: 0.98rem; color: #8a5a72; opacity: 0; transition: opacity 0.4s; }
+        .flower-card.bloom .flower-msg { opacity: 1; }
+        .flower-hint { font-size: 0.85rem; color: #b98a9c; }
+
+        /* ---------- Carta ---------- */
+        .message-container { background: rgba(255,255,255,0.92); border-radius: 20px; padding: 36px 34px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); border: 5px solid var(--rosa-bebe); position: relative; }
+        .message-container::before { content: "💌"; position: absolute; top: -22px; left: 24px; font-size: 2rem; background: #fff; border-radius: 50%; padding: 4px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .message { font-size: 1.18rem; line-height: 1.85; color: #333; text-align: left; }
+        .message p { margin-bottom: 1.1em; }
+        .message p:last-child { margin-bottom: 0; }
+        .message p:first-child::first-letter { font-size: 2.8rem; color: var(--rosa); float: left; margin-right: 10px; line-height: 1; font-family: 'Pacifico', cursive; }
+
+        /* ---------- Vales ---------- */
+        .vales-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+        .vale { background: #fff; border-radius: 18px; padding: 22px 16px; text-align: center; cursor: pointer; box-shadow: 0 6px 18px rgba(0,0,0,0.08); border: 3px dashed var(--rosa-claro); transition: transform 0.25s; min-height: 150px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; }
+        .vale:hover { transform: translateY(-4px) rotate(-1deg); }
+        .vale .emoji { font-size: 2.6rem; }
+        .vale .vale-titulo { font-weight: bold; font-size: 1.05rem; color: var(--rosa); }
+        .vale .vale-texto { display: none; font-size: 0.95rem; color: #6b4a5a; line-height: 1.5; }
+        .vale.aberto { border-style: solid; background: linear-gradient(160deg, #fff, #fff0f3); }
+        .vale.aberto .vale-texto { display: block; animation: fadeIn 0.5s; }
+        .vale.aberto .vale-dica { display: none; }
+        .vale-dica { font-size: 0.8rem; color: #b98a9c; }
+
+        /* ---------- Mural ---------- */
+        .mural-form { display: flex; flex-direction: column; gap: 10px; background: #fff; border-radius: 18px; padding: 20px; box-shadow: 0 6px 18px rgba(0,0,0,0.08); margin-bottom: 18px; }
+        .mural-form input, .mural-form textarea { font-family: system-ui, sans-serif; border: 2px solid #f3d3de; border-radius: 12px; padding: 11px 14px; font-size: 0.95rem; outline: none; resize: vertical; }
+        .mural-form input:focus, .mural-form textarea:focus { border-color: var(--rosa); }
+        .recado { background: #fff; border-left: 5px solid var(--rosa); border-radius: 12px; padding: 14px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.06); animation: fadeIn 0.5s; }
+        .recado .quem { font-weight: bold; color: var(--rosa); }
+        .recado .quando { font-family: system-ui, sans-serif; font-size: 0.75rem; color: #b98a9c; margin-left: 8px; }
+        .recado p { margin-top: 4px; line-height: 1.55; }
+        .recado .apagar { float: right; background: none; border: none; cursor: pointer; font-size: 0.9rem; opacity: 0.5; }
+        .recado .apagar:hover { opacity: 1; }
+        .mural-vazio { text-align: center; color: #b98a9c; padding: 18px; }
+
+        .footer { text-align: center; margin-top: 48px; color: var(--rosa); font-size: 1.3rem; font-weight: bold; }
+        .footer .acoes { display: flex; gap: 10px; justify-content: center; margin-top: 18px; flex-wrap: wrap; }
+
+        /* ---------- Efeitos ---------- */
+        .confetti { position: fixed; width: 10px; height: 10px; opacity: 0; z-index: 1000; pointer-events: none; }
+        .balloon { position: absolute; width: 60px; height: 80px; border-radius: 50%; z-index: 1; animation: float 8s infinite ease-in-out; opacity: 0.85; }
+        .balloon:nth-child(1) { background: radial-gradient(circle at 30% 30%, #ff6b9c, #ff8ead); left: 4%; top: 8%; }
+        .balloon:nth-child(2) { background: radial-gradient(circle at 30% 30%, #87ceeb, #b0e0e6); right: 8%; top: 16%; animation-delay: 1s; }
+        .balloon:nth-child(3) { background: radial-gradient(circle at 30% 30%, #98fb98, #90ee90); left: 12%; bottom: 12%; animation-delay: 2s; }
+        .balloon:nth-child(4) { background: radial-gradient(circle at 30% 30%, #ffd700, #ffec8b); right: 4%; bottom: 8%; animation-delay: 3s; }
+        .petals { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; overflow: hidden; }
+        .petal { position: absolute; width: 20px; height: 20px; background-size: contain; background-repeat: no-repeat; background-position: center; opacity: 0.8; top: -50px; animation: fall linear infinite; }
+        @keyframes fall { to { transform: translateY(105vh) rotate(360deg); } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.05); } 100% { transform: scale(1); } }
+        @keyframes float { 0% { transform: translateY(0); } 50% { transform: translateY(-20px); } 100% { transform: translateY(0); } }
+        #toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px); background: #4a2b3a; color: #fff; padding: 12px 22px; border-radius: 999px; font-family: system-ui, sans-serif; font-size: 14px; font-weight: 600; box-shadow: 0 10px 30px rgba(0,0,0,0.3); opacity: 0; pointer-events: none; transition: all 0.3s ease; z-index: 60; }
+        #toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
         @media (max-width: 768px) {
-            .title, .main-title {
-                font-size: 2.5rem;
-            }
-            
-            .flower {
-                width: 130px;
-                height: 130px;
-            }
-            
-            .message {
-                font-size: 1.2rem;
-            }
+            .message { font-size: 1.05rem; }
+            .message-container { padding: 28px 20px; }
+            .cake { transform: scale(0.9); }
+            .balloon { display: none; }
         }
     </style>
     <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
@@ -330,147 +160,454 @@
     <!-- Página inicial com o presente -->
     <div class="home-page" id="homePage">
         <h1 class="title">Clique no presente!</h1>
-        <div class="gift-container" onclick="openBirthdayPage()">
+        <p class="subtitle">Tem uma festa esperando por você aqui dentro 🎉</p>
+        <div class="gift-container" id="giftContainer" role="button" tabindex="0" aria-label="Abrir o presente">
             <div class="gift">🎁</div>
         </div>
         <p class="instruction">clique no presente para abrir</p>
+        <div class="countdown-chip" id="countdownChip">🎂 carregando contagem... <button id="btnEditarData" title="Mudar a data do aniversário">⚙️</button></div>
+        <button class="music-btn btn-musica" id="btnMusica">♪ Tocar Parabéns pra você</button>
     </div>
-    
+
     <!-- Landing page de aniversário -->
     <div class="birthday-page" id="birthdayPage">
-        <!-- Balões decorativos -->
         <div class="balloon"></div>
         <div class="balloon"></div>
         <div class="balloon"></div>
         <div class="balloon"></div>
-        
-        <!-- Elementos decorativos -->
-        <div class="decoration"></div>
-        <div class="decoration"></div>
-        <div class="decoration"></div>
-        
+
         <div class="header">
-            <h1 class="main-title">feliz aniversario maria eduarda!</h1>
+            <h1 class="main-title">Feliz Aniversário,<br>Maria Eduarda!</h1>
+            <p class="tagline">18 anos — oficialmente maior de idade, oficialmente ainda mais incrível ✨</p>
         </div>
-        
-        <div class="flowers-container">
-            <div class="flower"></div>
-            <div class="flower"></div>
-            <div class="flower"></div>
+
+        <div class="countdown-banner" id="countdownBanner">
+            <div id="countdownTitulo">🎂 Contagem pro próximo aniversário</div>
+            <div class="numeros"><span id="cd-dias">--</span><span id="cd-horas">--</span><span id="cd-min">--</span><span id="cd-seg">--</span></div>
+            <div class="rotulos"><span>dias</span><span>horas</span><span>min</span><span>seg</span></div>
+            <button id="btnEditarData2">⚙️ mudar a data do aniversário</button>
         </div>
-        
-        <div class="message-container">
-            <p class="message">
-                Duda,
 
-                hoje é o teu dia, e eu não poderia deixar de te escrever um texto à altura de alguém tão especial! hoje você tá completando 18 anos. oficialmente entrando na maioridade, num novo capítulo da tua vida que promete ser ainda mais intenso, cheio de descobertas, responsabilidades e também liberdade. essa nova fase não é só sobre crescer, mas sobre florescer. e com a pessoa incrível que você já é, eu não tenho dúvidas de que vai ser uma jornada linda. parece que foi ontem que estávamos naquela van, rindo e divagando sobre planos, sonhos e detalhes do nosso dia a dia. aquele instante ficou gravado na minha memória. quem diria que, surgiriam conversas tão estranhas? foi ali que eu realmente entendi o quanto a sua mente é criativa. eu te acho muito brilhante e a maneira como você conecta ideias e ilumina qualquer ambiente com o teu sorriso é simplesmente inspiradora. neste aniversário, desejo que cada desejo que pulsa no seu coração se torne realidade. que Deus te abençoe muito, muito mesmo. que a luz que você carrega por dentro só se multiplique, que Ele guie teus passos rumo a conquistas ainda maiores. obrigado por todos os momentos compartilhados, pelas risadas, pelas conversas sérias e pelas ideias malucas que só a gente entende. que neste novo ciclo você celebre cada vitória, por menor que pareça, e encare cada obstáculo como mais um degrau na tua escada de sucesso. obrigado por tudo baixinha gaguinha.
+        <!-- Bolo -->
+        <section id="sec-bolo">
+            <h2>🎂 O bolo é seu — sopra as velas!</h2>
+            <p class="sec-sub">São 18 velinhas. Clique em cada uma pra apagar — ou sopra todas de uma vez e faz um pedido.</p>
+            <div class="cake-wrap">
+                <div class="cake-status" id="cakeStatus">🔥 18 de 18 velas acesas</div>
+                <div class="cake" id="cake">
+                    <div class="candles" id="candles"></div>
+                    <div class="tier tier1"></div>
+                    <div class="tier tier2"></div>
+                    <div class="tier tier3"></div>
+                    <div class="plate"></div>
+                </div>
+                <div class="cake-actions">
+                    <button class="btn btn-rosa" id="btnSoprar">💨 Soprar todas as velas</button>
+                    <button class="btn btn-branco" id="btnAcender">🔥 Acender de novo</button>
+                </div>
+                <p class="pedido" id="pedido">✨ Pedido feito! Que todos os seus sonhos se realizem, Duda! ✨</p>
+            </div>
+        </section>
 
-               e novamente, parabéns pelos 18 ( TÁ FICANDO VELHA EM KKKKKKKKKKKK ) que seja um dia tão extraordinário quanto a pessoa que você é, e um ano inteiro repleto de saúde, amor, inspiração e brilho no olhar.
+        <!-- Flores -->
+        <section id="sec-flores">
+            <h2>🌸 Flores que desabrocham</h2>
+            <p class="sec-sub">Toque em cada flor pra revelar um pedacinho da carta.</p>
+            <div class="flowers-container">
+                <div class="flower-card" data-msg="“a maneira como você conecta ideias e ilumina qualquer ambiente com o teu sorriso é simplesmente inspiradora.” ✨">
+                    <div class="flower" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;><path fill=&quot;%23FF6B9C&quot; d=&quot;M50,15 C60,5 80,5 90,15 C100,25 100,45 90,55 C80,65 60,65 50,55 C40,65 20,65 10,55 C0,45 0,25 10,15 C20,5 40,5 50,15 Z&quot;/></svg>')"></div>
+                    <p class="flower-msg"></p>
+                    <p class="flower-hint">toque pra desabrochar 🌷</p>
+                </div>
+                <div class="flower-card" data-msg="“foi ali que eu realmente entendi o quanto a sua mente é criativa.” 💡">
+                    <div class="flower" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;><circle fill=&quot;%23FF8EAD&quot; cx=&quot;50&quot; cy=&quot;50&quot; r=&quot;40&quot;/></svg>')"></div>
+                    <p class="flower-msg"></p>
+                    <p class="flower-hint">toque pra desabrochar 🌸</p>
+                </div>
+                <div class="flower-card" data-msg="“que seja um ano inteiro repleto de saúde, amor, inspiração e brilho no olhar.” 🌟">
+                    <div class="flower" style="background-image:url('data:image/svg+xml;utf8,<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 100 100&quot;><path fill=&quot;%23FF6B9C&quot; d=&quot;M50,10 L60,40 L90,40 L65,60 L75,90 L50,70 L25,90 L35,60 L10,40 L40,40 Z&quot;/></svg>')"></div>
+                    <p class="flower-msg"></p>
+                    <p class="flower-hint">toque pra desabrochar 🌼</p>
+                </div>
+            </div>
+        </section>
 
-                espero que você aproveite muito o seu dia, porquê você merece. Jesus ama muito você.
-            </p>
-        </div>
-        
+        <!-- Carta -->
+        <section id="sec-carta">
+            <h2>💌 Uma carta pra você</h2>
+            <p class="sec-sub">Palavras que não cabem num story.</p>
+            <div class="message-container">
+                <div class="message">
+                    <p>Duda,</p>
+                    <p>hoje é o teu dia, e eu não poderia deixar de te escrever um texto à altura de alguém tão especial! hoje você tá completando 18 anos. oficialmente entrando na maioridade, num novo capítulo da tua vida que promete ser ainda mais intenso, cheio de descobertas, responsabilidades e também liberdade. essa nova fase não é só sobre crescer, mas sobre florescer. e com a pessoa incrível que você já é, eu não tenho dúvidas de que vai ser uma jornada linda. parece que foi ontem que estávamos naquela van, rindo e divagando sobre planos, sonhos e detalhes do nosso dia a dia. aquele instante ficou gravado na minha memória. quem diria que, surgiriam conversas tão estranhas? foi ali que eu realmente entendi o quanto a sua mente é criativa. eu te acho muito brilhante e a maneira como você conecta ideias e ilumina qualquer ambiente com o teu sorriso é simplesmente inspiradora. neste aniversário, desejo que cada desejo que pulsa no seu coração se torne realidade. que Deus te abençoe muito, muito mesmo. que a luz que você carrega por dentro só se multiplique, que Ele guie teus passos rumo a conquistas ainda maiores. obrigado por todos os momentos compartilhados, pelas risadas, pelas conversas sérias e pelas ideias malucas que só a gente entende. que neste novo ciclo você celebre cada vitória, por menor que pareça, e encare cada obstáculo como mais um degrau na tua escada de sucesso. obrigado por tudo baixinha gaguinha.</p>
+                    <p>e novamente, parabéns pelos 18 ( TÁ FICANDO VELHA EM KKKKKKKKKKKK ) que seja um dia tão extraordinário quanto a pessoa que você é, e um ano inteiro repleto de saúde, amor, inspiração e brilho no olhar.</p>
+                    <p>espero que você aproveite muito o seu dia, porquê você merece. Jesus ama muito você.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Vales -->
+        <section id="sec-vales">
+            <h2>🎁 Vales pra resgatar quando quiser</h2>
+            <p class="sec-sub">Toque em cada vale pra revelar. Validade: pra sempre.</p>
+            <div class="vales-grid">
+                <div class="vale" data-aberto="false">
+                    <div class="emoji">🎬</div>
+                    <div class="vale-titulo">Vale cinema</div>
+                    <p class="vale-texto">Um cineminha com direito a pipoca e a melhor companhia: a minha. 🍿</p>
+                    <p class="vale-dica">toque pra abrir</p>
+                </div>
+                <div class="vale" data-aberto="false">
+                    <div class="emoji">🍫</div>
+                    <div class="vale-titulo">Vale brigadeiro</div>
+                    <p class="vale-texto">Um brigadeiro de panela, feito com amor — e sem dividir com ninguém. 🤫</p>
+                    <p class="vale-dica">toque pra abrir</p>
+                </div>
+                <div class="vale" data-aberto="false">
+                    <div class="emoji">🎶</div>
+                    <div class="vale-titulo">Vale playlist</div>
+                    <p class="vale-texto">Uma playlist feita à mão, só com músicas que lembram você. 🎧</p>
+                    <p class="vale-dica">toque pra abrir</p>
+                </div>
+                <div class="vale" data-aberto="false">
+                    <div class="emoji">🤗</div>
+                    <div class="vale-titulo">Vale abraço</div>
+                    <p class="vale-texto">Um abraço apertado, sem pressa e sem motivo — só porque sim. ❤️</p>
+                    <p class="vale-dica">toque pra abrir</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mural -->
+        <section id="sec-mural">
+            <h2>💬 Mural de recados</h2>
+            <p class="sec-sub">Deixe um recado pra aniversariante — ele fica guardado aqui mesmo, no navegador de quem visita.</p>
+            <form class="mural-form" id="muralForm">
+                <input type="text" id="recadoNome" placeholder="Seu nome" maxlength="40" required>
+                <textarea id="recadoTexto" placeholder="Escreva seu recado de aniversário..." rows="3" maxlength="280" required></textarea>
+                <button class="btn btn-rosa" type="submit">💌 Deixar recado</button>
+            </form>
+            <div id="recadosLista"></div>
+            <p class="mural-vazio" id="muralVazio">Ninguém deixou recado ainda... seja a primeira pessoa! 🥺</p>
+        </section>
+
         <div class="footer">
             <p>com amor, Allyson ❤️</p>
+            <div class="acoes">
+                <button class="btn btn-rosa" id="btnConfete">🎉 Chuva de confete</button>
+                <button class="btn btn-branco btn-musica" id="btnMusica2">♪ Parabéns pra você</button>
+                <button class="btn btn-branco" id="btnCompartilhar">🔗 Compartilhar esta festa</button>
+            </div>
         </div>
     </div>
-    
-    <!-- Chuva de pétalas -->
+
     <div class="petals" id="petalsContainer"></div>
-    
+    <div id="toast"></div>
+
     <script>
-        // Função para criar a chuva de pétalas
-        function createPetals() {
-            const container = document.getElementById('petalsContainer');
-            const petalCount = 30;
-            
-            for (let i = 0; i < petalCount; i++) {
-                const petal = document.createElement('div');
-                petal.className = 'petal';
-                
-                // Tipos de pétalas
-                const petalTypes = [
-                    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF6B9C" d="M50,30 Q60,15 70,30 Q60,45 50,30 Z"/></svg>',
-                    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF8EAD" d="M50,20 Q55,10 60,20 Q55,30 50,20 Z"/></svg>',
-                    'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FFA5C0" d="M50,25 Q60,20 65,30 Q55,40 50,25 Z"/></svg>'
-                ];
-                
-                // Posição e tamanho aleatórios
-                const left = Math.random() * 100;
-                const size = Math.random() * 20 + 10;
-                const duration = Math.random() * 10 + 10;
-                const delay = Math.random() * 5;
-                const type = Math.floor(Math.random() * petalTypes.length);
-                
-                petal.style.left = `${left}%`;
-                petal.style.width = `${size}px`;
-                petal.style.height = `${size}px`;
-                petal.style.backgroundImage = `url('${petalTypes[type]}')`;
-                petal.style.animationDuration = `${duration}s`;
-                petal.style.animationDelay = `${delay}s`;
-                
-                container.appendChild(petal);
+        (function () {
+            'use strict';
+            var KEY_DATA = 'bday_data_v1';       // "MM-DD" do aniversário
+            var KEY_RECADOS = 'bday_recados_v1';
+            var DATA_PADRAO = '07-25';           // 25 de julho (data da publicação original)
+
+            var $ = function (id) { return document.getElementById(id); };
+            var toastTimer = null;
+            function toast(msg) {
+                var t = $('toast');
+                t.textContent = msg;
+                t.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(function () { t.classList.remove('show'); }, 2800);
             }
-        }
-        
-        function openBirthdayPage() {
-            // Esconde a página inicial
-            document.getElementById('homePage').style.display = 'none';
-            
-            // Mostra a página de aniversário
-            document.getElementById('birthdayPage').style.display = 'block';
-            
-            // Animação de confete
-            createConfetti();
-            
-            // Inicia a chuva de pétalas
-            createPetals();
-        }
-        
-        function createConfetti() {
-            const colors = ['#ff6b9c', '#ff8ead', '#87ceeb', '#98fb98', '#ffd700', '#da70d6'];
-            const container = document.body;
-            
-            for (let i = 0; i < 150; i++) {
-                const confetti = document.createElement('div');
-                confetti.className = 'confetti';
-                
-                // Posição aleatória
-                const posX = Math.random() * window.innerWidth;
-                const posY = Math.random() * window.innerHeight;
-                
-                // Cor aleatória
-                const color = colors[Math.floor(Math.random() * colors.length)];
-                
-                // Tamanho aleatório
-                const size = Math.random() * 10 + 5;
-                
-                confetti.style.left = `${posX}px`;
-                confetti.style.top = `${posY}px`;
-                confetti.style.backgroundColor = color;
-                confetti.style.width = `${size}px`;
-                confetti.style.height = `${size}px`;
-                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
-                
-                container.appendChild(confetti);
-                
-                // Animação
-                const animation = confetti.animate([
-                    { transform: `translateY(${-window.innerHeight}px) rotate(0deg)`, opacity: 1 },
-                    { transform: `translateY(${window.innerHeight}px) rotate(${Math.random() * 360}deg)`, opacity: 0 }
-                ], {
-                    duration: Math.random() * 3000 + 2000,
-                    easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)'
+
+            // ---------- Data do aniversário ----------
+            function getDataAniversario() {
+                var salvo = null;
+                try { salvo = localStorage.getItem(KEY_DATA); } catch (e) {}
+                var m = /^(0[1-9]|1[0-2])-([0-2][0-9]|3[01])$/.exec(salvo || '');
+                return m ? salvo : DATA_PADRAO;
+            }
+            function proximoAniversario() {
+                var partes = getDataAniversario().split('-');
+                var mes = parseInt(partes[0], 10) - 1, dia = parseInt(partes[1], 10);
+                var agora = new Date();
+                var alvo = new Date(agora.getFullYear(), mes, dia, 0, 0, 0);
+                if (alvo.getTime() < agora.getTime() - 24 * 3600 * 1000) alvo.setFullYear(alvo.getFullYear() + 1);
+                return alvo;
+            }
+            function editarData() {
+                var partes = getDataAniversario().split('-');
+                var atual = partes[1] + '/' + partes[0];
+                var resp = prompt('Qual é o dia do aniversário? (DD/MM)', atual);
+                if (resp === null) return;
+                var m = /^(\d{1,2})\/(\d{1,2})$/.exec(resp.trim());
+                if (!m) { toast('⚠️ Use o formato DD/MM, por exemplo 25/07.'); return; }
+                var dia = parseInt(m[1], 10), mes = parseInt(m[2], 10);
+                if (dia < 1 || dia > 31 || mes < 1 || mes > 12) { toast('⚠️ Data inválida.'); return; }
+                try { localStorage.setItem(KEY_DATA, String(mes).padStart(2, '0') + '-' + String(dia).padStart(2, '0')); } catch (e) {}
+                atualizarCountdown();
+                toast('🎂 Data do aniversário atualizada!');
+            }
+            function atualizarCountdown() {
+                var alvo = proximoAniversario();
+                var agora = new Date();
+                var diff = alvo.getTime() - agora.getTime();
+                var chip = $('countdownChip');
+                var titulo = $('countdownTitulo');
+                // Se é hoje (mesmo dia/mês), celebra
+                if (alvo.getDate() === agora.getDate() && alvo.getMonth() === agora.getMonth() && diff <= 24 * 3600 * 1000 && diff > -24 * 3600 * 1000 && agora.getDate() === alvo.getDate()) {
+                    chip.firstChild.textContent = '🎂 É HOJE! Feliz aniversário, Duda! ';
+                    titulo.textContent = '🎂 É HOJE! Feliz aniversário, Duda!';
+                    $('cd-dias').textContent = '0';
+                    $('cd-horas').textContent = '0';
+                    $('cd-min').textContent = '0';
+                    $('cd-seg').textContent = '0';
+                    return;
+                }
+                if (diff < 0) diff = 0;
+                var dias = Math.floor(diff / 86400000);
+                var horas = Math.floor(diff / 3600000) % 24;
+                var min = Math.floor(diff / 60000) % 60;
+                var seg = Math.floor(diff / 1000) % 60;
+                $('cd-dias').textContent = dias;
+                $('cd-horas').textContent = String(horas).padStart(2, '0');
+                $('cd-min').textContent = String(min).padStart(2, '0');
+                $('cd-seg').textContent = String(seg).padStart(2, '0');
+                chip.firstChild.textContent = '🎂 Faltam ' + dias + (dias === 1 ? ' dia ' : ' dias ') + 'pro próximo aniversário ';
+                titulo.textContent = '🎂 Contagem pro próximo aniversário';
+            }
+            setInterval(atualizarCountdown, 1000);
+
+            // ---------- Pétalas (sem duplicar) ----------
+            var PETALAS = [
+                'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF6B9C" d="M50,30 Q60,15 70,30 Q60,45 50,30 Z"/></svg>',
+                'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FF8EAD" d="M50,20 Q55,10 60,20 Q55,30 50,20 Z"/></svg>',
+                'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="%23FFA5C0" d="M50,25 Q60,20 65,30 Q55,40 50,25 Z"/></svg>'
+            ];
+            function createPetals() {
+                var container = $('petalsContainer');
+                container.innerHTML = ''; // v1 criava 30 novas a cada abertura, duplicando a chuva
+                for (var i = 0; i < 30; i++) {
+                    var petal = document.createElement('div');
+                    petal.className = 'petal';
+                    petal.style.left = (Math.random() * 100) + '%';
+                    var size = Math.random() * 20 + 10;
+                    petal.style.width = size + 'px';
+                    petal.style.height = size + 'px';
+                    petal.style.backgroundImage = "url('" + PETALAS[Math.floor(Math.random() * PETALAS.length)] + "')";
+                    petal.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                    petal.style.animationDelay = (Math.random() * 5) + 's';
+                    container.appendChild(petal);
+                }
+            }
+
+            // ---------- Confete ----------
+            function createConfetti(n) {
+                var colors = ['#ff6b9c', '#ff8ead', '#87ceeb', '#98fb98', '#ffd700', '#da70d6'];
+                var total = n || 150;
+                for (var i = 0; i < total; i++) {
+                    var confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    var size = Math.random() * 10 + 5;
+                    confetti.style.left = (Math.random() * window.innerWidth) + 'px';
+                    confetti.style.top = (Math.random() * window.innerHeight * 0.4) + 'px';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.width = size + 'px';
+                    confetti.style.height = size + 'px';
+                    confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                    document.body.appendChild(confetti);
+                    var anim = confetti.animate([
+                        { transform: 'translateY(' + (-window.innerHeight * 0.3) + 'px) rotate(0deg)', opacity: 1 },
+                        { transform: 'translateY(' + (window.innerHeight) + 'px) rotate(' + (Math.random() * 360) + 'deg)', opacity: 0 }
+                    ], { duration: Math.random() * 3000 + 2000, easing: 'cubic-bezier(0.1, 0.8, 0.2, 1)' });
+                    anim.onfinish = (function (el) { return function () { el.remove(); }; })(confetti);
+                }
+            }
+
+            // ---------- Abrir o presente ----------
+            function openBirthdayPage() {
+                $('homePage').style.display = 'none';
+                $('birthdayPage').style.display = 'block';
+                window.scrollTo(0, 0);
+                createConfetti(150);
+                createPetals();
+            }
+            $('giftContainer').addEventListener('click', openBirthdayPage);
+            $('giftContainer').addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') openBirthdayPage(); });
+
+            // ---------- Bolo: 18 velas ----------
+            var TOTAL_VELAS = 18;
+            var velasAcesas = TOTAL_VELAS;
+            var candlesEl = $('candles');
+            for (var c = 0; c < TOTAL_VELAS; c++) {
+                var vela = document.createElement('div');
+                vela.className = 'candle';
+                vela.title = 'Clique pra apagar esta vela';
+                var chama = document.createElement('div');
+                chama.className = 'flame';
+                vela.appendChild(chama);
+                vela.addEventListener('click', (function (el) {
+                    return function () { apagarVela(el); };
+                })(vela));
+                candlesEl.appendChild(vela);
+            }
+            function atualizarStatusBolo() {
+                $('cakeStatus').textContent = velasAcesas > 0
+                    ? '🔥 ' + velasAcesas + ' de ' + TOTAL_VELAS + ' velas acesas'
+                    : '🎉 Todas as velas apagadas!';
+                $('pedido').style.display = velasAcesas === 0 ? 'block' : 'none';
+            }
+            function apagarVela(el) {
+                if (el.classList.contains('apagada')) return;
+                el.classList.add('apagada');
+                velasAcesas--;
+                atualizarStatusBolo();
+                if (velasAcesas === 0) {
+                    createConfetti(220);
+                    toast('✨ Pedido feito!');
+                }
+            }
+            $('btnSoprar').addEventListener('click', function () {
+                var acesas = candlesEl.querySelectorAll('.candle:not(.apagada)');
+                acesas.forEach(function (el, i) { setTimeout(function () { apagarVela(el); }, i * 90); });
+            });
+            $('btnAcender').addEventListener('click', function () {
+                candlesEl.querySelectorAll('.candle').forEach(function (el) { el.classList.remove('apagada'); });
+                velasAcesas = TOTAL_VELAS;
+                atualizarStatusBolo();
+            });
+
+            // ---------- Flores ----------
+            document.querySelectorAll('.flower-card').forEach(function (card) {
+                card.addEventListener('click', function () {
+                    card.classList.add('bloom');
+                    card.querySelector('.flower-msg').textContent = card.getAttribute('data-msg');
+                    card.querySelector('.flower-hint').textContent = '🌸 desabrochou!';
                 });
-                
-                // Remover após animação
-                animation.onfinish = () => confetti.remove();
+            });
+
+            // ---------- Vales ----------
+            document.querySelectorAll('.vale').forEach(function (vale) {
+                vale.addEventListener('click', function () {
+                    vale.classList.toggle('aberto');
+                });
+            });
+
+            // ---------- Mural de recados ----------
+            function lerRecados() {
+                try { return JSON.parse(localStorage.getItem(KEY_RECADOS) || '[]'); } catch (e) { return []; }
             }
-        }
-        
-        // Inicia a chuva de pétalas na página inicial
-        createPetals();
+            function salvarRecados(lista) {
+                try { localStorage.setItem(KEY_RECADOS, JSON.stringify(lista)); } catch (e) {}
+            }
+            function renderRecados() {
+                var lista = lerRecados();
+                var box = $('recadosLista');
+                box.innerHTML = '';
+                $('muralVazio').style.display = lista.length === 0 ? 'block' : 'none';
+                lista.slice().reverse().forEach(function (r) {
+                    var div = document.createElement('div');
+                    div.className = 'recado';
+                    var data = new Date(r.quando);
+                    div.innerHTML = '<button class="apagar" title="Apagar recado">🗑️</button>' +
+                        '<span class="quem"></span><span class="quando">' + data.toLocaleDateString('pt-BR') + '</span><p></p>';
+                    div.querySelector('.quem').textContent = r.nome;
+                    div.querySelector('p').textContent = r.texto;
+                    div.querySelector('.apagar').addEventListener('click', function () {
+                        if (confirm('Apagar este recado?')) {
+                            salvarRecados(lerRecados().filter(function (x) { return x.id !== r.id; }));
+                            renderRecados();
+                        }
+                    });
+                    box.appendChild(div);
+                });
+            }
+            $('muralForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                var nome = $('recadoNome').value.trim();
+                var texto = $('recadoTexto').value.trim();
+                if (!nome || !texto) { toast('⚠️ Escreva seu nome e o recado!'); return; }
+                var lista = lerRecados();
+                lista.push({ id: Date.now(), nome: nome, texto: texto, quando: new Date().toISOString() });
+                salvarRecados(lista);
+                renderRecados();
+                $('recadoNome').value = '';
+                $('recadoTexto').value = '';
+                toast('💌 Recado deixado com amor!');
+                createConfetti(40);
+            });
+
+            // ---------- Música: Parabéns pra você (WebAudio, sem arquivo) ----------
+            var audioCtx = null;
+            var tocando = false;
+            var timersMusica = [];
+            var NOTAS = { 'G4': 392.00, 'A4': 440.00, 'B4': 493.88, 'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46, 'G5': 783.99 };
+            // Parabéns pra você | nesta data querida | muitas felicidades | muitos anos de vida
+            var MELODIA = [
+                ['G4', 0.4], ['G4', 0.4], ['A4', 0.8], ['G4', 0.8], ['C5', 0.8], ['B4', 1.2],
+                ['G4', 0.4], ['G4', 0.4], ['A4', 0.8], ['G4', 0.8], ['D5', 0.8], ['C5', 1.2],
+                ['G4', 0.4], ['G4', 0.4], ['G5', 0.8], ['E5', 0.8], ['C5', 0.8], ['B4', 0.8], ['A4', 1.2],
+                ['F5', 0.4], ['F5', 0.4], ['E5', 0.8], ['C5', 0.8], ['D5', 0.8], ['C5', 1.6]
+            ];
+            function tocarNota(freq, duracao, quando) {
+                var osc = audioCtx.createOscillator();
+                var ganho = audioCtx.createGain();
+                osc.type = 'triangle';
+                osc.frequency.value = freq;
+                ganho.gain.setValueAtTime(0.0001, quando);
+                ganho.gain.exponentialRampToValueAtTime(0.25, quando + 0.03);
+                ganho.gain.exponentialRampToValueAtTime(0.0001, quando + duracao);
+                osc.connect(ganho);
+                ganho.connect(audioCtx.destination);
+                osc.start(quando);
+                osc.stop(quando + duracao + 0.05);
+            }
+            function tocarParabens() {
+                if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { toast('🔇 Seu navegador não permite tocar a música.'); return; } }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                var t = audioCtx.currentTime + 0.1;
+                MELODIA.forEach(function (n) {
+                    var freq = NOTAS[n[0]], dur = n[1];
+                    timersMusica.push(setTimeout(function () { tocarNota(freq, dur, audioCtx.currentTime + 0.02); }, (t - audioCtx.currentTime) * 1000));
+                    t += dur + 0.05;
+                });
+                tocando = true;
+                document.querySelectorAll('.btn-musica').forEach(function (b) { b.textContent = '⏹️ Parar a música'; });
+                timersMusica.push(setTimeout(function () { pararMusica(); }, (t - audioCtx.currentTime) * 1000 + 300));
+            }
+            function pararMusica() {
+                timersMusica.forEach(clearTimeout);
+                timersMusica = [];
+                if (audioCtx) audioCtx.close().catch(function () {});
+                audioCtx = null;
+                tocando = false;
+                document.querySelectorAll('.btn-musica').forEach(function (b) { b.textContent = '♪ Tocar Parabéns pra você'; });
+            }
+            document.querySelectorAll('.btn-musica').forEach(function (b) { b.addEventListener('click', function () { tocando ? pararMusica() : tocarParabens(); }); });
+
+            // ---------- Ações do rodapé ----------
+            $('btnConfete').addEventListener('click', function () { createConfetti(180); });
+            $('btnCompartilhar').addEventListener('click', function () {
+                var url = window.location.href;
+                function copiado() { toast('🔗 Link copiado!'); }
+                if (navigator.share) {
+                    navigator.share({ title: 'Feliz Aniversário, Maria Eduarda!', url: url }).catch(function () {});
+                } else if (navigator.clipboard) {
+                    navigator.clipboard.writeText(url).then(copiado).catch(function () { prompt('Copie o link da festa:', url); });
+                } else {
+                    prompt('Copie o link da festa:', url);
+                }
+            });
+            $('btnEditarData').addEventListener('click', editarData);
+            $('btnEditarData2').addEventListener('click', editarData);
+
+            // ---------- Init ----------
+            atualizarCountdown();
+            renderRecados();
+            atualizarStatusBolo();
+            createPetals();
+        })();
     </script>
 </body>
 </html>
